@@ -3,4 +3,5 @@ export interface DataNavbar {
   label: string;
   url: string;
   icon?: string;
+  action?: 'logout';
 }

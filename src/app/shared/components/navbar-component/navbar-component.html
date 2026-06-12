@@ -22,15 +22,23 @@
         class="menu menu-sm dropdown-content gap-1 rounded-box z-1 mt-3 w-52 bg-base-100 p-2 shadow-lg"
       >
         @for (data of datas(); track data.id) {
-          <li>
-            <a
-              [routerLink]="data.url"
-              routerLinkActive="active bg-primary/10 text-primary font-semibold"
-              [routerLinkActiveOptions]="{ exact: true }"
-            >
-              {{ data.label }}
-            </a>
-          </li>
+          @if (data.action === 'logout') {
+            <li>
+              <button (click)="logout.emit()" class="w-full text-left">
+                {{ data.label }}
+              </button>
+            </li>
+          } @else {
+            <li>
+              <a
+                [routerLink]="data.url"
+                routerLinkActive="active bg-primary/10 text-primary font-semibold"
+                [routerLinkActiveOptions]="{ exact: true }"
+              >
+                {{ data.label }}
+              </a>
+            </li>
+          }
         }
       </ul>
     </div>
@@ -42,16 +50,27 @@
   <div class="navbar-center hidden lg:flex">
     <ul class="menu menu-horizontal gap-1 px-1">
       @for (data of datas(); track data.id) {
-        <li>
-          <a
-            [routerLink]="data.url"
-            routerLinkActive="text-primary font-semibold"
-            [routerLinkActiveOptions]="{ exact: true }"
-            class="relative px-4 py-2 text-base-content/70 transition hover:text-base-content"
-          >
-            {{ data.label }}
-          </a>
-        </li>
+        @if (data.action === 'logout') {
+          <li>
+            <button
+              (click)="logout.emit()"
+              class="relative cursor-pointer px-4 py-2 text-base-content/70 transition hover:text-base-content"
+            >
+              {{ data.label }}
+            </button>
+          </li>
+        } @else {
+          <li>
+            <a
+              [routerLink]="data.url"
+              routerLinkActive="text-primary font-semibold"
+              [routerLinkActiveOptions]="{ exact: true }"
+              class="relative px-4 py-2 text-base-content/70 transition hover:text-base-content"
+            >
+              {{ data.label }}
+            </a>
+          </li>
+        }
       }
     </ul>
   </div>

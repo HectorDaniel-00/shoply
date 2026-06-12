@@ -1,5 +1,5 @@
 <section class="min-h-screen flex flex-col">
-  <navbar-component [datas]="dataNavbar" />
+  <navbar-component [datas]="dataNavbar()" (logout)="handleLogout()" />
 
   <main class="flex flex-1 flex-col">
     <router-outlet />

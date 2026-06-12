@@ -1,4 +1,4 @@
-import { Component, input } from '@angular/core';
+import { Component, input, output } from '@angular/core';
 import { DataNavbar } from '@core/models/components/navbar/data-navbar.model';
 import { RouterLink, RouterLinkActive } from '@angular/router';
 
@@ -9,4 +9,5 @@ import { RouterLink, RouterLinkActive } from '@angular/router';
 })
 export class NavbarComponent {
   datas = input.required<DataNavbar[]>();
+  logout = output<void>();
 }

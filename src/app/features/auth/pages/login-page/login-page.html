@@ -1,0 +1,68 @@
+<div class="relative flex min-h-0 flex-1 flex-col items-center justify-center overflow-hidden bg-gradient-to-br from-primary/10 via-secondary/5 to-accent/10 px-4 py-16 sm:py-24">
+  <div class="absolute -left-32 -top-32 hidden h-96 w-96 rounded-full bg-primary/20 blur-3xl lg:block"></div>
+  <div class="absolute -bottom-24 -right-24 hidden h-80 w-80 rounded-full bg-secondary/15 blur-3xl lg:block"></div>
+
+  <div class="relative z-10 mx-auto w-full max-w-md">
+    <div class="rounded-2xl border border-base-300/50 bg-base-100/80 p-8 shadow-lg backdrop-blur-sm sm:p-10">
+      <div class="mb-8 text-center">
+        <h1 class="mb-2 text-3xl font-extrabold tracking-tight text-base-content">
+          Iniciar sesión
+        </h1>
+        <p class="text-sm text-base-content/60">
+          Ingresa tus credenciales para acceder a tu cuenta
+        </p>
+      </div>
+
+      <form (submit)="onSubmit(); $event.preventDefault()" class="flex flex-col gap-5">
+        <label class="form-control w-full">
+          <span class="label-text mb-1 text-sm font-medium text-base-content/80">Correo electrónico</span>
+          <input
+            type="email"
+            class="input input-bordered w-full"
+            [formField]="loginForm.email"
+            placeholder="correo@ejemplo.com"
+          />
+          @if (loginForm.email().touched() && loginForm.email().errors().length) {
+            <span class="label-text-alt mt-1 text-error">
+              {{ loginForm.email().errors()[0].message }}
+            </span>
+          }
+        </label>
+
+        <label class="form-control w-full">
+          <span class="label-text mb-1 text-sm font-medium text-base-content/80">Contraseña</span>
+          <input
+            type="password"
+            class="input input-bordered w-full"
+            [formField]="loginForm.password"
+            placeholder="••••••••"
+          />
+          @if (loginForm.password().touched() && loginForm.password().errors().length) {
+            <span class="label-text-alt mt-1 text-error">
+              {{ loginForm.password().errors()[0].message }}
+            </span>
+          }
+        </label>
+
+        @if (errorMessage()) {
+          <div class="rounded-lg bg-error/10 px-4 py-3 text-sm text-error">
+            {{ errorMessage() }}
+          </div>
+        }
+
+        <button
+          type="submit"
+          class="btn btn-primary mt-2 w-full"
+          [disabled]="loginForm().invalid() || loginForm().pending()"
+        >
+          Entrar
+        </button>
+      </form>
+
+      <p class="mt-6 text-center text-sm text-base-content/60">
+        ¿No tienes cuenta?
+        <a class="link link-primary font-semibold" routerLink="/security/register">Regístrate</a>
+      </p>
+    </div>
+  </div>
+</div>

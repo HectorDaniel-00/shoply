@@ -32,22 +32,22 @@ export class PublicLayout {
   dataFooter: DataFooter[] = [
     {
       id: 1,
-      label: 'Inicio1',
+      label: 'Acerca de',
       url: '',
     },
     {
       id: 2,
-      label: 'Inicio2',
+      label: 'Ayuda',
       url: '',
     },
     {
       id: 3,
-      label: 'Inicio3',
+      label: 'Términos',
       url: '',
     },
     {
       id: 4,
-      label: 'Inicio4',
+      label: 'Contacto',
       url: '',
     },
   ];
